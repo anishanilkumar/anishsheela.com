@@ -1,0 +1,20 @@
+/* Zugbüro's pages: the instrument style, as on the rest of the site and in the app. */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-var.woff2") format("woff2-variations"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/fonts/plexmono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/fonts/plexmono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root { --ground: #0a0e14; --panel: #111823; --arc: #3dd6f5; --arc-dim: #1d7f96; --gold: #e8a33d; --engrave: #2a3543; --ink: #e8f1f8; --ink-dim: #7c8fa3; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 1rem/1.6 "Archivo", system-ui, sans-serif; padding: 2.5rem 1rem 4rem; }
+main { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font: 500 0.8125rem "Plex Mono", monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--arc-dim); margin-top: 1rem; }
+p, li { color: var(--ink); } .dim { color: var(--ink-dim); }
+ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.375rem; }
+a { color: var(--arc); } a:hover { color: var(--ink); }
+nav { font: 500 0.8125rem "Plex Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+nav a { text-decoration: none; }
+section { background: var(--panel); padding: 1.25rem; border-left: 2px solid var(--engrave); display: flex; flex-direction: column; gap: 0.75rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.5rem 0.5rem 0; border-top: 2px solid var(--engrave); }
+th { font: 500 0.75rem "Plex Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--arc-dim); border-top: 0; }
+.fill { color: var(--gold); }
