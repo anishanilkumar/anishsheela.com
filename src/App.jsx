@@ -150,9 +150,37 @@ const stack = [
    index lists every project as a title and a one-line tagline (the scanning
    layer), and the selected one opens in a panel with the full story. The
    first project is selected on load, so it should be the strongest.
-   `href` is the primary link, `links` adds secondary ones such as the source.
+   `href` is the primary link (`hrefButton` overrides its button text), `links`
+   adds secondary ones such as the source.
    `body` is a list of short paragraphs. */
 const projectGroups = [
+    {
+        title: 'Newest',
+        items: [
+            {
+                id: 'zugbuero',
+                title: 'Zugbüro',
+                tagline: 'Find a long regional train ride to work on, with plugs, signal and delays.',
+                meta: 'Android · Kotlin and Compose · open source · on its way to Google Play · 2026',
+                href: '/zugbuero/',
+                hrefButton: 'About the app',
+                hrefLabel: 'anishanilkumar.com/zugbuero',
+                links: [
+                    { label: 'source', href: 'https://github.com/anishanilkumar/zugbuero' },
+                    { label: 'privacy', href: '/zugbuero/privacy/' },
+                ],
+                image: '/projects/zugbuero.jpg',
+                alt: 'Three phone screens: the trains leaving Südkreuz, one train with what matters on board, and a map of where the trains end.',
+                features: ['No account', 'Nothing leaves the phone', 'Offline timetable', 'Live delays', 'English and German'],
+                body: [
+                    'With a Deutschlandticket, a regional train is a cheap office for the day. Open Zugbüro at a station and it lists the RE, RB and S-Bahn trains leaving, where each goes and how long you would have on board, with what matters for working: whether the train starts here and will be empty, plugs, crowding, dead spots ahead, a border on the way, and when you would be home if you turned back at the end.',
+                    'On a ride it follows your train live, warns three minutes before a stretch without signal, and, when you ask, finds where to get off to turn back and how long you would wait. It also plans day trips out and back by a time, and tells you about the last train home.',
+                    'Everything you keep stays on the phone: no account, no tracking, no ads. Journeys come straight from Transitous, an open planner run by volunteers, and the Berlin-Brandenburg timetable is built into the app weekly by a GitHub Actions job, so the board works without a connection.',
+                ],
+                why: 'Nobody publishes which trains have plugs or where the signal drops, and those decide whether a ride is a working day or a lost one. The app learns them from your own rides, and keeps them on your phone.',
+            },
+        ],
+    },
     {
         title: 'Applied machine learning',
         items: [
@@ -639,7 +667,7 @@ function ProjectPanel({ p, open }) {
                 <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {p.href && (
                         <a href={p.href} {...linkProps} className="btn btn-primary">
-                            {onGitHub ? 'View on GitHub' : 'Open live site'} ↗
+                            {p.hrefButton ?? (onGitHub ? 'View on GitHub' : 'Open live site')} ↗
                         </a>
                     )}
                     {p.links?.map((l) => (
